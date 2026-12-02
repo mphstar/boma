@@ -1,100 +1,107 @@
 [
     {
-        "key":  "hero",
-        "title":  "File:Coffee plantation on Gumitir.jpg",
-        "artist":  "Okkisafire",
-        "license":  "CC BY-SA 4.0",
-        "bytes":  499424
+        "key": "hero",
+        "title": "Kebun Karet/IMG_4505.jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 797095
     },
     {
-        "key":  "trek",
-        "title":  "File:Grenjengan Kembar waterfall in Magelang Regency, Indonesia.jpg",
-        "artist":  "Petrusarif",
-        "license":  "CC BY-SA 4.0",
-        "bytes":  774583
+        "key": "jeep",
+        "title": "Jeep/WhatsApp Image 2026-11-28 at 20.33.54.jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 300721
     },
     {
-        "key":  "goa",
-        "title":  "File:Limestone cave 3, Tempurung Cave, Perak, Malaysia.jpg",
-        "artist":  "Ainuddin11",
-        "license":  "CC BY-SA 4.0",
-        "bytes":  498810
+        "key": "trek",
+        "title": "Tracking Air Terjun/WhatsApp Image 2026-11-28 at 20.33.52.jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 180108
     },
     {
-        "key":  "candi",
-        "title":  "File:Candi Tegowangi Kediri, Jawa Timur.jpg",
-        "artist":  "Rakehino",
-        "license":  "CC BY-SA 4.0",
-        "bytes":  919825
+        "key": "goa",
+        "title": "Goa/WhatsApp Image 2026-11-28 at 20.33.50 (1).jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 257679
     },
     {
-        "key":  "kopi",
-        "title":  "File:Traditional shade coffee plantation Chikmagalur 1.jpg",
-        "artist":  "Anand Osuri",
-        "license":  "CC BY-SA 4.0",
-        "bytes":  1337758
+        "key": "candi",
+        "title": "Sungai Boma/IMG_4503.jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 1049414
     },
     {
-        "key":  "pkopi",
-        "title":  "File:DecaturStandardCoffeeJuly08.jpg",
-        "artist":  "Infrogmation of New Orleans",
-        "license":  "CC BY-SA 3.0",
-        "bytes":  726445
+        "key": "kopi",
+        "title": "Pengolahan Kopi/WhatsApp Image 2026-11-28 at 20.33.48 (1).jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 227338
     },
     {
-        "key":  "karet",
-        "title":  "File:Ah, latex! Rubber tapping on a tree (28455351532).jpg",
-        "artist":  "shankar s. from Dubai, united arab emirates",
-        "license":  "CC BY 2.0",
-        "bytes":  496905
+        "key": "pkopi",
+        "title": "Pengolahan Kopi/WhatsApp Image 2026-11-28 at 20.33.48 (2).jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 236349
     },
     {
-        "key":  "pkaret",
-        "title":  "File:Sheet of synthetic rubber coming off the rolling mill at the plant of Goodrich.jpg",
-        "artist":  "Alfred T. Palmer",
-        "license":  "Public domain",
-        "bytes":  397170
+        "key": "karet",
+        "title": "Kebun Karet/WhatsApp Image 2026-11-28 at 20.33.54 (2).jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 234024
     },
     {
-        "key":  "sboma",
-        "title":  "File:Forest River.jpg",
-        "artist":  "????????? ????????",
-        "license":  "CC BY-SA 4.0",
-        "bytes":  1018905
+        "key": "pkaret",
+        "title": "Pabrik Karet/IMG_4479.jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 833276
     },
     {
-        "key":  "srimba",
-        "title":  "File:Inside the tropical rainforest (11464713995).jpg",
-        "artist":  "shankar s. from Dubai, united arab emirates",
-        "license":  "CC BY 2.0",
-        "bytes":  1124851
+        "key": "sboma",
+        "title": "Sungai Boma/IMG_4461.jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 965267
     },
     {
-        "key":  "glamp",
-        "title":  "File:Glamping Thorbjornrud Hotel.jpg",
-        "artist":  "JLunder96",
-        "license":  "CC BY 4.0",
-        "bytes":  891851
+        "key": "srimba",
+        "title": "Rimba camp/IMG_4500.jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 1037890
     },
     {
-        "key":  "camp",
-        "title":  "File:Camp Ground Ranu Kumbolo.jpg",
-        "artist":  "Richo ketut widiyanto",
-        "license":  "CC BY-SA 4.0",
-        "bytes":  815950
+        "key": "glamp",
+        "title": "Rimba camp/IMG_4492.jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 872619
     },
     {
-        "key":  "event",
-        "title":  "File:Javanese Traditional Dance On School Festival.jpg",
-        "artist":  "Dava 2009",
-        "license":  "CC BY-SA 4.0",
-        "bytes":  691212
+        "key": "camp",
+        "title": "Rimba camp/WhatsApp Image 2026-11-28 at 20.33.59 (2).jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 512023
     },
     {
-        "key":  "out",
-        "title":  "File:OUTBOUND INDONESIA.jpg",
-        "artist":  "Vein wibowo",
-        "license":  "CC BY-SA 4.0",
-        "bytes":  1001291
+        "key": "event",
+        "title": "Event/WhatsApp Image 2026-11-28 at 20.33.56 (1).jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 637393
+    },
+    {
+        "key": "out",
+        "title": "Outbond/WhatsApp Image 2026-11-28 at 20.33.57.jpg",
+        "artist": "SAI-Agro / BOMA",
+        "license": "Internal Asset",
+        "bytes": 64182
     }
 ]
