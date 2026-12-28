@@ -7,17 +7,20 @@ import { StatsRow } from '../../components/admin/ui/StatsRow';
 import { AdminProvider } from '../../context/AdminProvider';
 import { useAdmin } from '../../context/AdminContext';
 import type { AdminTheme } from '../../types/admin';
+import { ADMIN_LOGIN_PATH, adminLoginHref, adminReturnHref } from '../../utils/adminRouter';
 import { CatalogPage } from './CatalogPage';
 import { ChatPage } from './ChatPage';
 import { DashboardPage } from './DashboardPage';
 import { GuidesPage } from './GuidesPage';
 import { HelpPage } from './HelpPage';
-import { LoggedOutScreen } from './LoggedOutScreen';
+import { LoginPage } from './LoginPage';
 import { OrdersPage } from './OrdersPage';
 import { QrDebugPage } from './QrDebugPage';
 import { ReportsPage } from './ReportsPage';
 import { SchedulePage } from './SchedulePage';
 import { SettingsPage } from './SettingsPage';
+
+const DEMO_SESSION_KEY = 'sai-agro-admin-demo';
 
 export function AdminApp() {
   return (
@@ -28,26 +31,36 @@ export function AdminApp() {
 }
 
 function AdminShell() {
-  const { page, navigate } = useAdmin();
+  const { page } = useAdmin();
   const [theme, setTheme] = useState<AdminTheme>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmLogout, setConfirmLogout] = useState(false);
-  const [loggedOut, setLoggedOut] = useState(false);
+  const signedIn = window.sessionStorage.getItem(DEMO_SESSION_KEY) === '1' ||
+    window.localStorage.getItem(DEMO_SESSION_KEY) === '1';
+  const onLoginPage = window.location.pathname === ADMIN_LOGIN_PATH;
+
+  useEffect(() => {
+    if (!signedIn && !onLoginPage) {
+      window.location.replace(adminLoginHref(window.location.hash));
+    } else if (signedIn && onLoginPage) {
+      window.location.replace(adminReturnHref(window.location.search));
+    }
+  }, [signedIn, onLoginPage]);
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'SAI-Agro | Dashboard Admin';
+    document.title = signedIn ? 'SAI-Agro | Dashboard Admin' : 'SAI-Agro | Masuk Admin';
     // `data-page` milik dashboard; halaman situs akan memasang nilainya sendiri.
     document.body.dataset.page = 'admin';
     return () => {
       document.title = previousTitle;
     };
-  }, []);
+  }, [signedIn]);
 
   useEffect(() => {
     setMenuOpen(false);
     resetScrollToTop();
-  }, [page]);
+  }, [page, signedIn]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
@@ -79,51 +92,55 @@ function AdminShell() {
     setTheme(current === 'dark' ? 'light' : 'dark');
   };
 
+  if (onLoginPage && !signedIn) {
+    return (
+      <LoginPage
+        onLogin={(remember) => {
+          const storage = remember ? window.localStorage : window.sessionStorage;
+          storage.setItem(DEMO_SESSION_KEY, '1');
+          window.location.replace(adminReturnHref(window.location.search));
+        }}
+      />
+    );
+  }
+
+  if (!signedIn || onLoginPage) return null;
+
   return (
     <div className={`admin${menuOpen ? ' menu' : ''}`} data-theme={theme ?? undefined}>
-      {loggedOut ? (
-        <LoggedOutScreen
-          onLogin={() => {
-            setLoggedOut(false);
-            navigate('wisata');
+      <div className="app">
+        <AdminSidebar onLogout={() => setConfirmLogout(true)} />
+        <main>
+          <AdminTopBar
+            menuOpen={menuOpen}
+            onToggleMenu={() => setMenuOpen((current) => !current)}
+            onToggleTheme={toggleTheme}
+          />
+          {(page === 'dash' || page === 'wisata') && <StatsRow />}
+          <div className="page">
+            {page === 'dash' && <DashboardPage />}
+            {page === 'wisata' && <CatalogPage />}
+            {page === 'pesanan' && <OrdersPage />}
+            {page === 'chat' && <ChatPage />}
+            {page === 'jadwal' && <SchedulePage />}
+            {page === 'pemandu' && <GuidesPage />}
+            {page === 'lap' && <ReportsPage />}
+            {page === 'qr' && <QrDebugPage />}
+            {page === 'set' && <SettingsPage />}
+            {page === 'help' && <HelpPage />}
+          </div>
+        </main>
+      </div>
+      <div className="ov" onClick={() => setMenuOpen(false)} aria-hidden="true" />
+      {confirmLogout && (
+        <LogoutDialog
+          onCancel={() => setConfirmLogout(false)}
+          onConfirm={() => {
+            window.sessionStorage.removeItem(DEMO_SESSION_KEY);
+            window.localStorage.removeItem(DEMO_SESSION_KEY);
+            window.location.replace(ADMIN_LOGIN_PATH);
           }}
         />
-      ) : (
-        <>
-          <div className="app">
-            <AdminSidebar onLogout={() => setConfirmLogout(true)} />
-            <main>
-              <AdminTopBar
-                menuOpen={menuOpen}
-                onToggleMenu={() => setMenuOpen((current) => !current)}
-                onToggleTheme={toggleTheme}
-              />
-              {(page === 'dash' || page === 'wisata') && <StatsRow />}
-              <div className="page">
-                {page === 'dash' && <DashboardPage />}
-                {page === 'wisata' && <CatalogPage />}
-                {page === 'pesanan' && <OrdersPage />}
-                {page === 'chat' && <ChatPage />}
-                {page === 'jadwal' && <SchedulePage />}
-                {page === 'pemandu' && <GuidesPage />}
-                {page === 'lap' && <ReportsPage />}
-                {page === 'qr' && <QrDebugPage />}
-                {page === 'set' && <SettingsPage />}
-                {page === 'help' && <HelpPage />}
-              </div>
-            </main>
-          </div>
-          <div className="ov" onClick={() => setMenuOpen(false)} aria-hidden="true" />
-          {confirmLogout && (
-            <LogoutDialog
-              onCancel={() => setConfirmLogout(false)}
-              onConfirm={() => {
-                setConfirmLogout(false);
-                setLoggedOut(true);
-              }}
-            />
-          )}
-        </>
       )}
     </div>
   );

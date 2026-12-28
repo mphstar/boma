@@ -100,6 +100,8 @@ Dashboard pengelola ada di `/#/admin`. Tautan admin sengaja tidak ditampilkan di
 
 Di menu **QR Debug** (`/#/admin/qr`) pengelola bisa melihat QR untuk tiap wilayah, menyalin link, membuka wilayah sebagai simulasi pindai, mengunci kembali, atau mereset seluruh progres.
 
+Saat membuka dashboard tanpa sesi, browser dialihkan ke `/login`. Isi kedua kolom dengan nilai apa saja untuk masuk ke halaman admin yang dituju. Status sesi demo disimpan di browser. Jika proyek di-host secara statis, arahkan permintaan `/login` ke `index.html` agar URL bisa dibuka langsung.
+
 ## 🎮 Ekspedisi SAI-Agro
 
 Halaman `/#/jelajah` adalah gamifikasi ringan: semua wilayah tampil terkunci, lalu terbuka saat QR-nya dipindai. QR berisi tautan `#/jelajah/buka/SAIAGRO-<KODE>`; membuka tautan itu langsung menyimpan status terbuka.

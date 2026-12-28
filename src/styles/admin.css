@@ -382,11 +382,6 @@
 .admin .qr-actions .mini{flex:1;min-width:58px;padding:7px 8px;font-size:11.5px}
 .admin .qr-actions .mini:last-child:nth-child(3){flex:none}
 
-.admin .bye{min-height:70vh;display:grid;place-items:center;text-align:center;padding:40px}
-.admin .bye-emoji{font-size:42px}
-.admin .bye h2{margin:8px 0}
-.admin .bye p{color:var(--muted);margin:0 0 16px}
-.admin .bye .add{margin:0 auto}
 
 .admin .burger,.admin .ov{display:none}
 

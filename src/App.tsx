@@ -16,7 +16,7 @@ import { DestinationPage } from './pages/DestinationPage';
 import { ExplorerPage } from './pages/ExplorerPage';
 import { ResultPage } from './pages/ResultPage';
 import type { Route } from './types';
-import { isAdminHash } from './utils/adminRouter';
+import { ADMIN_LOGIN_PATH, isAdminHash } from './utils/adminRouter';
 import { explorerPayloadFromHash } from './utils/explorer';
 import { AUTO_DIALOG_DELAY_MS, TRANSITION_COVER_MS, TRANSITION_HOLD_MS, TRANSITION_REVEAL_MS } from './utils/motion';
 import { destinationKeyFromHash } from './utils/router';
@@ -176,7 +176,7 @@ function SiteShell() {
 export default function App() {
   const { hash } = useHashRoute();
 
-  if (isAdminHash(hash)) {
+  if (window.location.pathname === ADMIN_LOGIN_PATH || isAdminHash(hash)) {
     return (
       <ToastProvider>
         <AdminApp />
