@@ -78,6 +78,7 @@
 .admin-login__intro p { margin-top: 9px; color: #525e53; font-size: 13px; }
 .admin-login__form, .admin-login__field { display: grid; }
 .admin-login__form { gap: 16px; font-size: 13px; }
+.admin-login__error { margin: 0; padding: 11px 14px; border: 1px solid #efd6ce; border-radius: 9px; background: #fff5f1; color: #8b3324; font-size: 13px; font-weight: 650; }
 .admin-login__field { gap: 6px; min-width: 0; }
 .admin-login__field label { font-weight: 750; }
 

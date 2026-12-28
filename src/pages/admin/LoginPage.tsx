@@ -4,9 +4,18 @@ import '../../styles/login.css';
 export function LoginPage({ onLogin }: { onLogin: (remember: boolean) => void }) {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [remember, setRemember] = useState(false);
+  const [error, setError] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const email = String(formData.get('email')).trim().toLowerCase();
+    const password = String(formData.get('password'));
+    if (!['admin@mail.com', 'admin@gmail.com'].includes(email) || password !== '12344321') {
+      setError(true);
+      return;
+    }
+    setError(false);
     onLogin(remember);
   }
 
@@ -34,6 +43,7 @@ export function LoginPage({ onLogin }: { onLogin: (remember: boolean) => void })
           </header>
 
           <form className="admin-login__form" onSubmit={handleSubmit}>
+            {error && <p className="admin-login__error" role="alert">Email atau password salah.</p>}
             <div className="admin-login__field">
               <label htmlFor="admin-email">Email</label>
               <input id="admin-email" name="email" type="text" inputMode="email" autoComplete="username" placeholder="Masukkan email" required />
